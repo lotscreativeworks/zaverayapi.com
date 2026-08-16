@@ -290,6 +290,8 @@ h2.section-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
   display: flex;
   align-items: flex-end;
   overflow: hidden;
+  padding-top: var(--header-h);
+  box-sizing: border-box;
 }
 .hero-media { position: absolute; inset: 0; z-index: 0; }
 .hero-media .media-video { opacity: .28; }
