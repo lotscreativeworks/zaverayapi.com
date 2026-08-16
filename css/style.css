@@ -117,6 +117,15 @@ h2.section-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: rgba(130,251,255,.12);
 }
+/* Mobil menü açıkken header kendi arka planını/blur'unu kaybeder;
+   böylece sadece logo + kapat (X) ikonu üstte kalır, header çubuğu
+   tam ekran menünün üzerine binmez (menü z-index'i header'dan yüksek). */
+.site-header:has(+ .mobile-overlay.is-open) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+}
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
 .brand { display: flex; align-items: center; }
 .brand img { height: 34px; width: auto; }
