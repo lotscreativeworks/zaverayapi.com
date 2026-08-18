@@ -680,6 +680,34 @@ h2.section-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 }
 .form-note { font-size: 12.5px; color: var(--sage-dim); margin-top: 14px; text-align: center; }
 
+/* ---------- 21b. HARİTA ---------- */
+.map-panel {
+  background: var(--ink-2);
+  border: 1px solid rgba(130,251,255,.16);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color .45s ease, box-shadow .45s ease;
+}
+.map-panel:hover { border-color: rgba(130,251,255,.34); box-shadow: 0 26px 50px -30px rgba(0,0,0,.6); }
+.map-panel-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  flex-wrap: wrap;
+  padding: 28px 30px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.map-panel-header .eyebrow { margin-bottom: 10px; }
+.map-panel-header h3 { font-size: 20px; }
+.map-panel-header p { color: var(--sage); font-size: 14px; margin-top: 4px; }
+.map-frame { position: relative; width: 100%; aspect-ratio: 21 / 9; background: var(--pine); }
+.map-frame iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+  filter: invert(92%) hue-rotate(180deg) contrast(88%) brightness(0.95) saturate(0.85);
+}
+.map-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(130,251,255,.08);
+}
+
 /* ---------- 22. RESPONSIVE ---------- */
 @media (max-width: 1080px) {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -710,6 +738,8 @@ h2.section-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
   .lightbox-next { right: 10px; }
   .lightbox-close { top: 10px; right: 10px; }
   .service-list { grid-template-columns: 1fr; }
+  .map-panel-header { padding: 22px 20px; }
+  .map-frame { aspect-ratio: 4 / 3; }
 }
 
 /* ---------- 23. REDUCED MOTION ---------- */
